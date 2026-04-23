@@ -16,12 +16,12 @@ The tactics can be applied for custom operators by registering the operators and
 their properties as type class instances. Instances for many commonly used operators,
 such as for binary integer arithmetic and booleans, are provided with the plugin."""
 
-build: [make "-j%{jobs}%"]
-install: [make "install"]
+build: ["dune" "build" "-p" name "-j" jobs]
 depends: [
   "ocaml" {>= "4.09.0"}
-  "rocq-core" {= "dev"}
-  "rocq-stdlib" 
+  "dune" {>= "3.5"}
+  "coq" {= "dev"}
+  "coq-stdlib" 
 ]
 
 tags: [
